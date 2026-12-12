@@ -97,24 +97,100 @@ button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highligh
 .annonces li{padding:10px 12px;margin-bottom:8px;background:var(--papier-clair);border:1px solid var(--filet);font-size:15.5px;line-height:1.45}
 .annonces b{font:600 14px var(--etiq);letter-spacing:.1em}
 
-/* ---------- Le jeu du jour ---------- */
+/* ---------- Les jeux de la Gazette ---------- */
+.jeu{margin:0 0 34px}
+.jeu-num{margin:0;font:600 12px var(--etiq);letter-spacing:.18em;text-transform:uppercase;color:var(--rouge)}
+.jeu-titre{margin:2px 0 6px;font:700 26px/1.15 var(--titre)}
 .jeu-consigne{margin:0 0 12px;font-size:15.5px;color:var(--encre-douce);text-wrap:balance}
-.grille{position:relative;width:min(100%,380px);aspect-ratio:1;margin:0 auto;border:2px solid var(--encre);background:var(--papier-clair);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
-.cases{position:relative;z-index:1;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);width:100%;height:100%}
-.lettre{display:grid;place-items:center;font:500 clamp(17px,5.4vw,23px)/1 var(--etiq);border-right:1px solid rgba(28,26,22,.1);border-bottom:1px solid rgba(28,26,22,.1)}
-.lettre.ancre{background:radial-gradient(circle,rgba(179,18,31,.25) 55%,transparent 58%)}
-.surlignes{position:absolute;inset:0;z-index:0;pointer-events:none}
-.surligne{position:absolute;border-radius:999px;mix-blend-mode:multiply}
-.surligne.en-cours{background:rgba(28,26,22,.14)}
-.a-trouver{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:14px 0 0;padding:0;list-style:none;font:500 15px var(--etiq);letter-spacing:.12em}
-.a-trouver li{transition:color .3s}
-.a-trouver li.trouve{color:var(--gris);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--rouge)}
-.jeu-retour{min-height:1.4em;margin:10px 0 0;text-align:center;font:italic 600 16px var(--texte);color:var(--rouge)}
-.jeu-fin{margin:14px 0 0;padding:16px;text-align:center;border:3px double var(--encre);background:var(--papier-clair);animation:apparait .6s cubic-bezier(.2,1.4,.4,1) both}
-.jeu-fin p{margin:0}
-.jeu-fin .gagne{display:inline-block;margin-bottom:8px;padding:3px 10px;border:3px double var(--rouge);color:var(--rouge);font:700 18px var(--etiq);letter-spacing:.14em;transform:rotate(-4deg)}
-.jeu-fin .mot-fin{font:900 22px/1.3 var(--titre)}
+.boite{position:relative;width:min(100%,400px);margin:0 auto;border:4px double var(--encre);background:var(--papier-clair);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:hidden}
+.ecran{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center;background:rgba(250,247,239,.95)}
+.ecran h4{margin:0;font:900 28px/1.1 var(--titre);text-wrap:balance}
+.ecran p{margin:0;font-size:16px;line-height:1.45;text-wrap:balance}
+.ecran .grand{font:900 54px/1 var(--titre);color:var(--rouge)}
+.ecran .dette{font:italic 600 19px/1.35 var(--texte)}
+.ecran .petit{font:500 13px var(--etiq);letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.boutons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px}
+.bouton.clair{background:transparent;color:var(--encre)}
+.hud{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font:600 16px var(--etiq);letter-spacing:.06em;pointer-events:none}
+.vies svg{width:18px;height:18px;margin-left:3px;vertical-align:-3px}
+.apparait{animation:apparait .5s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes apparait{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.secoue{animation:secoue .4s}
+@keyframes secoue{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+/* Jeu 1 : la makarouna de l'amour */
+.cuisine{padding:10px 10px 12px}
+.recette{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 5px;margin:0 0 4px;padding:0;list-style:none;counter-reset:etape}
+.recette li{counter-increment:etape;padding:2px 6px;border:1px solid var(--filet);font:500 12px var(--etiq);letter-spacing:.03em;color:var(--gris)}
+.recette li::before{content:counter(etape) ". "}
+.recette li.fait{border-color:transparent;color:var(--encre);text-decoration:line-through;text-decoration-color:var(--rouge);text-decoration-thickness:2px}
+.recette li.actuel{background:var(--encre);border-color:var(--encre);color:var(--papier)}
+.marmite-zone{position:relative;width:100%;max-width:290px;margin:0 auto;touch-action:pan-y}
+.marmite-zone.remue{touch-action:none;cursor:grab}
+.marmite{display:block;width:100%;height:auto;overflow:visible}
+#mk-sauce{transition:fill .7s}
+#mk-pates,#mk-cuillere{transition:opacity .5s}
+.vapeur path{opacity:0}
+.chaud .vapeur path{animation:vapeur 2.6s ease-in-out infinite}
+.chaud .vapeur path:nth-child(2){animation-delay:.8s}
+.chaud .vapeur path:nth-child(3){animation-delay:1.6s}
+@keyframes vapeur{0%{opacity:0;transform:translateY(10px)}35%{opacity:.75}100%{opacity:0;transform:translateY(-22px)}}
+#mk-coeur{opacity:0;transition:stroke-dashoffset 2.2s ease-out,opacity .3s}
+.servi #mk-coeur{opacity:1}
+.servi .vapeur path{animation:none;opacity:0}
+.mk-bulle{min-height:2.8em;margin:2px 0 8px;text-align:center;font:italic 600 16px/1.35 var(--texte);color:var(--rouge);text-wrap:balance}
+.ingredients{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ingr{display:flex;align-items:center;gap:7px;min-height:50px;padding:5px 7px;border:1.5px solid var(--encre);background:var(--papier);text-align:left;font:500 14px/1.2 var(--texte);color:var(--encre);cursor:grab;touch-action:none}
+.ingr svg{flex:none;width:34px;height:34px}
+.ingr.utilise{opacity:.22;pointer-events:none}
+.ingr.prochain{box-shadow:inset 0 0 0 2px var(--rouge)}
+.fantome{position:fixed;left:0;top:0;z-index:40;width:48px;height:48px;margin:-24px 0 0 -24px;pointer-events:none}
+.fantome svg{width:100%;height:100%}
+.assiette{width:210px;height:auto}
+.bon-mini{padding:10px 14px;border:2px dashed var(--encre);background:var(--papier)}
+.bon-mini b{display:block;font:600 12px var(--etiq);letter-spacing:.2em}
+.bon-mini span{font:900 20px/1.15 var(--titre)}
+
+/* Jeu 2 : barra zamar */
+.terrain-barra{aspect-ratio:1/1.1}
+.trous{position:absolute;left:3%;right:3%;top:11%;bottom:2%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.trou{position:relative}
+.fosse{position:absolute;left:9%;right:9%;bottom:9%;height:24%;border:2px solid var(--encre);border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#3a352f 50%,#1c1a16)}
+.cache{position:absolute;left:0;right:0;top:0;bottom:21%;overflow:hidden}
+.tete{position:absolute;left:14%;bottom:0;width:72%;aspect-ratio:1;padding:0;border:0;background:none;transform:translateY(106%);transition:transform .16s cubic-bezier(.3,1.4,.5,1);cursor:pointer;touch-action:manipulation}
+.trou.sort .tete{transform:translateY(6%)}
+.tete svg{display:block;width:100%;height:100%;overflow:visible}
+.x{display:none}
+.tete[data-e="bisou"] .x-bisou,.tete[data-e="clin"] .x-clin,.tete[data-e="chien"] .x-chien,.tete[data-e="langue"] .x-langue,.tete[data-e="aie"] .x-aie{display:inline}
+.bulle{position:absolute;z-index:5;padding:4px 10px;border:2px solid var(--encre);border-radius:14px;background:#fff;font:700 15px var(--etiq);letter-spacing:.03em;white-space:nowrap;pointer-events:none;animation:bulle .8s ease-out forwards}
+@keyframes bulle{0%{opacity:0;transform:translate(-50%,-70%) scale(.6)}15%{opacity:1;transform:translate(-50%,-100%) scale(1.05)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-135%)}}
+
+/* Jeu 3 : yezi mel bleda */
+.terrain-yezi{aspect-ratio:1/1.08;touch-action:pan-y}
+.terrain-yezi.en-jeu{touch-action:none}
+.scene{display:block;width:100%;height:100%}
+.perso{transform-box:view-box;transition:transform .22s ease}
+#yz-nour{transform-origin:118px 236px}
+#yz-meriem{transform-origin:182px 236px}
+.bisou #yz-nour{transform:rotate(9deg)}
+.bisou #yz-meriem{transform:rotate(-9deg)}
+.yeux-fermes{display:none}
+.bisou .yeux-ouverts{display:none}
+.bisou .yeux-fermes{display:inline}
+#yz-porte{transform-box:view-box;transform-origin:290px 150px;transition:transform .35s ease}
+.ouverte #yz-porte{transform:scaleX(.12)}
+#yz-passant{opacity:0;transition:opacity .2s}
+.ouverte #yz-passant{opacity:1}
+.alerte #yz-poignee{animation:poignee .18s infinite alternate}
+@keyframes poignee{to{transform:translateY(3px)}}
+#yz-poignee{transform-box:fill-box}
+.yz-alerte{position:absolute;left:0;right:0;top:34px;z-index:4;margin:0;text-align:center;font:700 17px var(--etiq);letter-spacing:.06em;text-transform:uppercase;color:var(--rouge);pointer-events:none;text-shadow:0 0 6px var(--papier-clair)}
+.yz-aide{position:absolute;left:0;right:0;bottom:8px;z-index:4;margin:0;text-align:center;font:500 13px var(--etiq);letter-spacing:.1em;text-transform:uppercase;color:var(--encre-douce);pointer-events:none}
+.coeurs-volants{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.coeur-vole{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;animation:vole 1.1s ease-out forwards}
+@keyframes vole{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),-70px) scale(1.2)}}
+.bulle-mk{transform-box:fill-box;animation:monte-b 1.4s ease-out forwards}
+@keyframes monte-b{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-48px)}}
 
 /* ---------- Le bon à découper ---------- */
 .coupon-zone{text-align:center}
@@ -158,7 +234,7 @@ html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite{display:
 </head>
 <body>
 <div class="journal" id="journal">
-  <div class="depeche" aria-hidden="true"><span class="depeche-defile" id="depeche"><b>Dernière minute</b> Nour toujours aussi amoureux ★ Météo : grand soleil sur Meriem ★ Tacos : la question reste posée ★ Les appels du soir continuent ★ Regards &gt;&gt;&gt;&gt; ★</span></div>
+  <div class="depeche" aria-hidden="true"><span class="depeche-defile" id="depeche"><b>Dernière minute</b> Nour toujours aussi amoureux ★ Météo : grand soleil sur Mimouch ★ 1er octobre : le plus beau des anniversaires ★ Les appels du soir continuent ★ « Barra zamar » élue phrase de l’année ★ Makarouna bel salsa : toujours le plat préféré ★ Regards &gt;&gt;&gt;&gt; ★</span></div>
 
   <header class="tete">
     <div class="tete-haut"><span id="date">Aujourd’hui</span><span>N° 1</span><span>Prix : un bisou</span></div>
@@ -203,9 +279,17 @@ html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite{display:
         <h3>Regards : la science s’en mêle</h3>
         <p>Selon une étude menée sur une seule personne, un regard de Meriem suffit pour que Nour oublie ce qu’il allait dire. Conclusion des chercheurs : regards&nbsp;&gt;&gt;&gt;&gt;.</p>
       </article>
+      <article class="breve">
+        <h3>« Barra zamar » : la phrase de l’année</h3>
+        <p>Prononcée des dizaines de fois, « barra zamar » s’impose comme la phrase de l’année. Le principal visé est pourtant toujours là, et il compte pas partir.</p>
+      </article>
+      <article class="breve">
+        <h3>Makarouna bel salsa : la recette secrète</h3>
+        <p>Plat préféré du couple, la makarouna bel salsa reste imbattable. Notre rédaction s’est procuré la recette : elle est dans les jeux, plus bas.</p>
+      </article>
       <article class="breve large">
-        <h3>Tacos : affaire à suivre</h3>
-        <p>La question « on se fait un tacos ? » a encore été posée cette semaine. Selon nos informations, la réponse serait oui. Notre rédaction suit l’affaire de très près.</p>
+        <h3>1er octobre : le plus beau des cadeaux</h3>
+        <p>Le 1er octobre, Nour fêtait son anniversaire. Ce jour-là, il a reçu le plus beau cadeau de sa vie : Meriem. Depuis, aucun autre cadeau ne lui arrive à la cheville.</p>
       </article>
     </div>
 
@@ -213,7 +297,7 @@ html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite{display:
       <section class="encadre" aria-labelledby="meteo-titre">
         <h3 id="meteo-titre">Météo</h3>
         <svg class="meteo-icone" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="12" fill="none" stroke="#1c1a16" stroke-width="3"/><g stroke="#1c1a16" stroke-width="3" stroke-linecap="round"><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.6 5.6M44.8 44.8l5.6 5.6M13.6 50.4l5.6-5.6M44.8 19.2l5.6-5.6"/></g></svg>
-        <p><b>Aujourd’hui :</b> grand soleil sur Meriem. Ressenti : chaleur de câlin.</p>
+        <p><b>Aujourd’hui :</b> grand soleil sur Mimouch. Ressenti : chaleur de câlin.</p>
         <p><b>Demain :</b> 100 % de chances que Nour pense à toi.</p>
       </section>
       <section class="encadre" aria-labelledby="horo-titre">
@@ -229,21 +313,147 @@ html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite{display:
       <li><b>PERDU :</b> mon cœur. Vu pour la dernière fois chez Meriem. Ne pas rendre.</li>
       <li><b>À DONNER :</b> bisous en quantité illimitée. Se présenter en personne.</li>
       <li><b>CHERCHE :</b> quelqu’un pour des appels du soir qui durent des heures. Déjà trouvée. Annonce gardée pour le plaisir.</li>
+      <li><b>CHERCHE :</b> un coin tranquille pour des bisous, loin des regards. Motif : « yezi mel bleda ».</li>
     </ul>
 
-    <p class="rubrique">Le jeu du jour</p>
-    <section class="jeu" aria-labelledby="jeu-titre">
-      <h3 id="jeu-titre" class="article" style="margin:0 0 6px;font:700 25px/1.15 var(--titre)">Mots mêlés</h3>
-      <p class="jeu-consigne">Retrouve les 8 mots cachés. Glisse ton doigt sur un mot, ou touche sa première lettre puis sa dernière.</p>
-      <div class="grille" id="grille" role="application" aria-label="Grille de mots mêlés">
-        <div class="surlignes" id="surlignes"></div>
-        <div class="cases" id="cases"></div>
+    <p class="rubrique">Les jeux de la Gazette</p>
+
+    <section class="jeu" id="jeu-makarouna" aria-labelledby="mk-titre">
+      <p class="jeu-num">Jeu n° 1</p>
+      <h3 class="jeu-titre" id="mk-titre">La makarouna de l’amour</h3>
+      <p class="jeu-consigne">Prépare notre plat préféré. Fais glisser chaque ingrédient dans la marmite (ou touche-le), dans l’ordre de la recette.</p>
+      <div class="boite cuisine" id="cuisine">
+        <ol class="recette" id="recette" aria-label="La recette"></ol>
+        <div class="marmite-zone" id="marmite-zone">
+          <svg class="marmite" id="marmite" viewBox="0 -50 240 262" aria-hidden="true">
+            <g class="vapeur" stroke="#a9a296" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M92 52q-9-12 0-24t0-24"/><path d="M120 46q-9-12 0-24t0-24"/><path d="M148 52q-9-12 0-24t0-24"/></g>
+            <path id="mk-coeur" fill="none" stroke="#9a9384" stroke-width="5" stroke-linecap="round"/>
+            <g id="mk-feu" stroke="#1c1a16" stroke-width="2"><path d="M86 196q6-14 12 0z" fill="#f08a24"/><path d="M114 196q6-18 12 0z" fill="#f2b33d"/><path d="M142 196q6-14 12 0z" fill="#f08a24"/><path d="M60 198h120" stroke-width="4"/></g>
+            <path d="M22 104q-16 0-16 13t16 13M218 104q16 0 16 13t-16 13" fill="none" stroke="#1c1a16" stroke-width="5" stroke-linecap="round"/>
+            <path d="M38 80L43 170q2 16 18 16h118q16 0 18-16l5-90z" fill="#cbc5ba" stroke="#1c1a16" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M160 92l4 80q-1 10-12 12h20q12-2 13-14l4-78z" fill="rgba(28,26,22,.12)"/>
+            <ellipse cx="120" cy="80" rx="82" ry="17" fill="#2b2722"/>
+            <ellipse id="mk-sauce" cx="120" cy="82" rx="74" ry="12" fill="#2b2722"/>
+            <g id="mk-pates" opacity="0" stroke="#f3d27c" stroke-width="4" fill="none" stroke-linecap="round"><path d="M66 82q8-6 16 0t16 0"/><path d="M104 78q8-6 16 0t16 0"/><path d="M140 84q8-6 16 0t14 0"/><path d="M84 88q8-5 16 0t16 0"/><path d="M124 89q7-5 14 0t14 0"/></g>
+            <g id="mk-bulles"></g>
+            <ellipse cx="120" cy="80" rx="82" ry="17" fill="none" stroke="#1c1a16" stroke-width="3.5"/>
+            <g id="mk-cuillere" opacity="0"><line id="mk-manche" x1="150" y1="80" x2="190" y2="0" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><line id="mk-manche2" x1="150" y1="80" x2="190" y2="0" stroke="#1c1a16" stroke-width="1.5" stroke-linecap="round" opacity=".5"/><ellipse id="mk-bol" cx="150" cy="80" rx="11" ry="6" fill="#a8743f" stroke="#1c1a16" stroke-width="2"/></g>
+          </svg>
+        </div>
+        <p class="mk-bulle" id="mk-bulle" aria-live="polite"></p>
+        <div class="ingredients" id="ingredients"></div>
+        <div class="ecran" id="mk-fin" hidden>
+          <svg class="assiette" viewBox="0 0 220 120" aria-hidden="true">
+            <ellipse cx="110" cy="72" rx="104" ry="40" fill="#fff" stroke="#1c1a16" stroke-width="3"/>
+            <ellipse cx="110" cy="70" rx="72" ry="25" fill="none" stroke="#1c1a16" stroke-width="1.5" opacity=".35"/>
+            <path d="M58 70q10-30 52-32q42 2 52 32q-24 14-52 14t-52-14z" fill="#c8341f" stroke="#1c1a16" stroke-width="2.5"/>
+            <g stroke="#f3d27c" stroke-width="4.5" fill="none" stroke-linecap="round"><path d="M72 64q8-7 16 0t16 0"/><path d="M98 52q8-7 16 0t16 0"/><path d="M118 64q8-7 16 0t14 0"/><path d="M86 74q8-6 16 0t16 0"/></g>
+            <g stroke="#a9a296" stroke-width="3" fill="none" stroke-linecap="round"><path d="M92 30q-6-9 0-18"/><path d="M112 26q-6-9 0-18"/><path d="M132 30q-6-9 0-18"/></g>
+          </svg>
+          <h4>Bon appétit, Mimouch.</h4>
+          <div class="bon-mini"><b>BON POUR</b><span>Une makarouna bel salsa, préparée par Nour</span></div>
+          <div class="boutons">
+            <button class="bouton" id="mk-envoyer" type="button">Envoyer le bon à Nour</button>
+            <button class="bouton clair" id="mk-rejouer" type="button">Recommencer</button>
+          </div>
+        </div>
       </div>
-      <ul class="a-trouver" id="a-trouver" aria-label="Les mots à trouver"></ul>
-      <p class="jeu-retour" id="jeu-retour" aria-live="polite"></p>
-      <div class="jeu-fin" id="jeu-fin" hidden>
-        <p class="gagne">Gagné</p>
-        <p class="mot-fin">Il manquait un mot dans la grille. Je te le dis en vrai : je t’aime.</p>
+    </section>
+
+    <section class="jeu" id="jeu-barra" aria-labelledby="br-titre">
+      <p class="jeu-num">Jeu n° 2</p>
+      <h3 class="jeu-titre" id="br-titre">Barra zamar !</h3>
+      <p class="jeu-consigne">Je sors de partout. Tape sur ma tête pour me chasser. Tu as 30 secondes.</p>
+      <div class="boite terrain-barra" id="terrain-barra">
+        <div class="hud"><span id="br-score">0 BARRA ZAMAR</span><span id="br-temps">0:30</span></div>
+        <div class="trous" id="trous"></div>
+        <div class="ecran" id="br-debut">
+          <h4>Prête à me chasser ?</h4>
+          <p>Je te préviens : je reviens toujours.</p>
+          <button class="bouton" id="br-jouer" type="button">Jouer</button>
+        </div>
+        <div class="ecran" id="br-fin" hidden>
+          <p class="petit">Temps écoulé</p>
+          <p class="grand" id="br-fin-score">0</p>
+          <p class="dette" id="br-fin-texte"></p>
+          <div class="boutons">
+            <button class="bouton" id="br-envoyer" type="button">Envoyer à Nour</button>
+            <button class="bouton clair" id="br-rejouer" type="button">Rejouer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jeu" id="jeu-yezi" aria-labelledby="yz-titre">
+      <p class="jeu-num">Jeu n° 3</p>
+      <h3 class="jeu-titre" id="yz-titre">Yezi mel bleda</h3>
+      <p class="jeu-consigne">On est sur un banc. Garde ton doigt appuyé pour qu’on s’embrasse. Dès que quelqu’un arrive, lâche vite ! Trois fois vus, et c’est fini.</p>
+      <div class="boite terrain-yezi" id="terrain-yezi">
+        <svg class="scene" id="scene-yezi" viewBox="0 0 300 324" aria-hidden="true">
+          <rect width="300" height="324" fill="#f6f1e5"/>
+          <rect y="40" width="300" height="214" fill="#ece4d2"/>
+          <g stroke="rgba(28,26,22,.12)" stroke-width="1.5"><path d="M0 80h240M0 120h240M0 160h240M0 200h240M40 40v40M120 80v40M60 120v40M180 120v40M30 160v40M150 160v40M90 200v54M200 200v54"/></g>
+          <rect y="254" width="300" height="70" fill="#dcd3bf"/>
+          <path d="M0 254h300" stroke="#1c1a16" stroke-width="3"/>
+          <path d="M0 290h300" stroke="rgba(28,26,22,.18)" stroke-width="2" stroke-dasharray="14 10"/>
+          <g stroke="#1c1a16" stroke-width="3" fill="none"><path d="M36 254V88"/><path d="M36 92q0-10 16-10"/><path d="M44 74h24l-4 14H48z" fill="#f2d16b"/></g>
+          <path d="M250 254V146a21 21 0 0 1 42 0v108z" fill="#2b2722" stroke="#1c1a16" stroke-width="3"/>
+          <g id="yz-passant">
+            <circle cx="271" cy="186" r="15" fill="#f0d9bd" stroke="#1c1a16" stroke-width="2.5"/>
+            <path d="M256 182q2-16 15-17q14 1 15 17q-6-9-15-9t-15 9z" fill="#5a4a3a"/>
+            <circle cx="265" cy="187" r="4.6" fill="#fff" stroke="#1c1a16" stroke-width="1.6"/><circle cx="277" cy="187" r="4.6" fill="#fff" stroke="#1c1a16" stroke-width="1.6"/>
+            <circle cx="263.6" cy="187.5" r="2.2" fill="#1c1a16"/><circle cx="275.6" cy="187.5" r="2.2" fill="#1c1a16"/>
+            <path d="M260 179l8 2M282 179l-8 2" stroke="#1c1a16" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="271" cy="196" rx="2.6" ry="3.4" fill="#1c1a16"/>
+            <path d="M262 201q9 4 18 0v22h-18z" fill="#7d8c6a" stroke="#1c1a16" stroke-width="2"/>
+          </g>
+          <g id="yz-porte">
+            <path d="M250 254V146a21 21 0 0 1 42 0v108z" fill="#1f5fa8" stroke="#1c1a16" stroke-width="3"/>
+            <g fill="#e9e4d6"><circle cx="259" cy="160" r="2"/><circle cx="271" cy="152" r="2"/><circle cx="283" cy="160" r="2"/><circle cx="259" cy="190" r="2"/><circle cx="283" cy="190" r="2"/><circle cx="259" cy="220" r="2"/><circle cx="271" cy="230" r="2"/><circle cx="283" cy="220" r="2"/><circle cx="271" cy="200" r="2.6"/></g>
+            <circle id="yz-poignee" cx="257" cy="205" r="3.6" fill="#f2d16b" stroke="#1c1a16" stroke-width="1.5"/>
+          </g>
+          <g stroke="#1c1a16" stroke-width="3">
+            <path d="M70 218h160" stroke-width="5"/>
+            <path d="M74 196h152M74 206h152" stroke="#8a5a2b" stroke-width="6"/>
+            <path d="M80 218v36M220 218v36M86 196v22M214 196v22"/>
+          </g>
+          <g id="yz-nour" class="perso">
+            <path d="M98 236v-58q0-12 20-12t20 12v58z" fill="#2e3c5e" stroke="#1c1a16" stroke-width="3"/>
+            <circle cx="118" cy="146" r="19" fill="#f0d9bd" stroke="#1c1a16" stroke-width="3"/>
+            <path d="M99 142q1-20 20-20q18 1 19 18q-9-8-20-8t-19 10z" fill="#1c1a16"/>
+            <g class="yeux-ouverts" fill="#1c1a16"><circle cx="112" cy="148" r="2.4"/><circle cx="125" cy="148" r="2.4"/></g>
+            <g class="yeux-fermes" stroke="#1c1a16" stroke-width="2" fill="none" stroke-linecap="round"><path d="M108 148q4 3 8 0M121 148q4 3 8 0"/></g>
+            <path d="M114 156q5 4 10 0" stroke="#1c1a16" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <g id="yz-meriem" class="perso">
+            <path d="M163 150q-4 30 6 46h26q10-16 6-46z" fill="#2a211c"/>
+            <path d="M162 236v-56q0-12 20-12t20 12v56z" fill="#b3121f" stroke="#1c1a16" stroke-width="3"/>
+            <circle cx="182" cy="148" r="18" fill="#f0d9bd" stroke="#1c1a16" stroke-width="3"/>
+            <path d="M163 150q-2-24 19-25q21 1 19 25q-6-12-19-13q-13 1-19 13z" fill="#2a211c"/>
+            <g class="yeux-ouverts" fill="#1c1a16"><circle cx="176" cy="150" r="2.3"/><circle cx="188" cy="150" r="2.3"/></g>
+            <g class="yeux-fermes" stroke="#1c1a16" stroke-width="2" fill="none" stroke-linecap="round"><path d="M172 150q4 3 8 0M184 150q4 3 8 0"/></g>
+            <circle cx="172" cy="156" r="3" fill="#e8858a" opacity=".55"/><circle cx="192" cy="156" r="3" fill="#e8858a" opacity=".55"/>
+            <path d="M178 158q4 3 8 0" stroke="#1c1a16" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="coeurs-volants" id="coeurs-volants"></div>
+        <div class="hud"><span id="yz-score">0 BISOU</span><span id="yz-temps">0:40</span><span class="vies" id="yz-vies"></span></div>
+        <p class="yz-alerte" id="yz-alerte"></p>
+        <p class="yz-aide" id="yz-aide">Garde ton doigt appuyé pour m’embrasser</p>
+        <div class="ecran" id="yz-debut">
+          <h4>Un bisou en cachette ?</h4>
+          <p>Si quelqu’un nous voit, tu sais ce que tu vas dire…</p>
+          <button class="bouton" id="yz-jouer" type="button">Jouer</button>
+        </div>
+        <div class="ecran" id="yz-fin" hidden>
+          <p class="petit" id="yz-fin-titre"></p>
+          <p class="grand" id="yz-fin-score">0</p>
+          <p class="dette" id="yz-fin-texte"></p>
+          <div class="boutons">
+            <button class="bouton" id="yz-envoyer" type="button">Envoyer à Nour</button>
+            <button class="bouton clair" id="yz-rejouer" type="button">Rejouer</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -252,8 +462,8 @@ html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite{display:
       <div class="coupon" id="coupon">
         <svg class="ciseaux" viewBox="0 0 30 26" aria-hidden="true"><g fill="none" stroke="#1c1a16" stroke-width="2.2"><circle cx="6" cy="6" r="4.5"/><circle cx="6" cy="20" r="4.5"/><path d="M10 8.5 29 18M10 17.5 29 8"/></g></svg>
         <p class="bon">BON POUR</p>
-        <p class="objet">Un tacos avec moi</p>
-        <p class="detail">Valable à vie. Regards &gt;&gt;&gt;&gt; compris.</p>
+        <p class="objet">Fêter le 1er octobre avec toi</p>
+        <p class="detail">Tous les ans. Valable à vie.</p>
       </div>
       <button class="bouton" id="decouper" type="button">Découper le bon</button>
     </section>
@@ -291,132 +501,327 @@ if (img.complete && img.naturalWidth) photoPrete(); else img.addEventListener("l
 img.addEventListener("error", () => figure.classList.add("sans-photo"));
 $("#photo-bouton").addEventListener("click", () => { if (!figure.classList.contains("sans-photo")) figure.classList.toggle("couleur"); });
 
-/* ---------- Le jeu du jour : les mots mêlés ---------- */
-const MOTS = ["MERIEM", "REGARD", "TACOS", "BISOU", "CALIN", "APPEL", "AMOUR", "NOUR"];
-const N = 9;
-const TEINTES = ["rgba(255,208,0,.6)", "rgba(255,110,150,.48)", "rgba(80,165,255,.45)", "rgba(70,200,120,.45)"];
-const grilleEl = $("#grille"), casesEl = $("#cases"), surlignesEl = $("#surlignes"), listeEl = $("#a-trouver"), retourEl = $("#jeu-retour");
-let graine = 1207;
-const hasard = () => { graine = (graine * 16807) % 2147483647; return (graine - 1) / 2147483646; };
-let grille = null;
-// Les mots se lisent de gauche à droite, de haut en bas, ou en diagonale vers le bas : facile.
-(function fabriquer() {
-  const DIRS = [[1, 0], [0, 1], [1, 1]];
-  for (let essai = 0; essai < 500 && !grille; essai++) {
-    const g = Array.from({ length: N }, () => Array(N).fill(""));
-    let ok = true;
-    for (const mot of MOTS) {
-      let pose = false;
-      for (let t = 0; t < 400 && !pose; t++) {
-        const [dx, dy] = DIRS[Math.floor(hasard() * DIRS.length)];
-        const x0 = Math.floor(hasard() * N), y0 = Math.floor(hasard() * N);
-        if (x0 + dx * (mot.length - 1) >= N || y0 + dy * (mot.length - 1) >= N) continue;
-        let libre = true;
-        for (let i = 0; i < mot.length; i++) { const c = g[y0 + dy * i][x0 + dx * i]; if (c && c !== mot[i]) { libre = false; break; } }
-        if (!libre) continue;
-        for (let i = 0; i < mot.length; i++) g[y0 + dy * i][x0 + dx * i] = mot[i];
-        pose = true;
-      }
-      if (!pose) { ok = false; break; }
-    }
-    if (!ok) continue;
-    const L = "ABCDEFGHIJLMNOPRSTUVZ";
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!g[y][x]) g[y][x] = L[Math.floor(hasard() * L.length)];
-    grille = g;
+/* ================= Les jeux de la Gazette ================= */
+const CALME = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pluriel = (n, mot) => n + " " + mot + (n > 1 ? "s" : "");
+const COEUR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 14.6 3 8.9C3 6 5.2 4 7.7 4c1.9 0 3.4 1.1 4.3 2.6C12.9 5.1 14.4 4 16.3 4 18.8 4 21 6 21 8.9c0 5.7-9 11.6-9 11.6z" fill="#c8202e" stroke="#1c1a16" stroke-width="1.6"/></svg>';
+function rejouerAnim(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+let rafJeux = 0, avantJeux = 0, pasJeu = null, br = null, yz = null;
+function boucleJeu(fn) {
+  stopBoucle(); pasJeu = fn; avantJeux = performance.now();
+  const b = now => { const dt = Math.min(.05, Math.max(0, (now - avantJeux) / 1000)); avantJeux = now; if (pasJeu) pasJeu(dt); if (pasJeu) rafJeux = requestAnimationFrame(b); };
+  rafJeux = requestAnimationFrame(b);
+}
+function stopBoucle() { cancelAnimationFrame(rafJeux); pasJeu = null; }
+// Un seul jeu à la fois : en lancer un remet les autres à leur écran de départ
+function arreterJeux(sauf) {
+  stopBoucle();
+  if (br && !br.fini && sauf !== "barra") { br.fini = true; trous.forEach(o => cacher(o)); $("#br-debut").hidden = false; }
+  if (yz && !yz.fini && sauf !== "yezi") { yz.fini = true; finScene(); $("#yz-debut").hidden = false; }
+}
+
+/* ----- Jeu 1 : la makarouna de l'amour ----- */
+const MK = [
+  { id: "huile", court: "Huile", nom: "Un filet d’huile d’olive", avant: "l’huile d’olive", couleur: "#d9c36a", bulle: "Ça grésille… ça commence bien.",
+    icone: '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M14 3h6v5l3 4v18q0 2-2 2h-8q-2 0-2-2V12l3-4z" fill="#eef3d6" stroke="#1c1a16" stroke-width="1.8"/><path d="M12.6 18h8.8v12h-8.8z" fill="#c9b84a"/><path d="M13 3h8" stroke="#1c1a16" stroke-width="2"/></svg>' },
+  { id: "ail", court: "Ail", nom: "Deux gousses d’ail", avant: "l’ail", couleur: "#dbc887", bulle: "Ça sent déjà bon dans toute la cuisine.",
+    icone: '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 5q3 4 8 9q5 6 0 12q-4 4-8 4t-8-4q-5-6 0-12q5-5 8-9z" fill="#fbf7ee" stroke="#1c1a16" stroke-width="1.8"/><path d="M17 9v20M12.5 14q-3 7 0 13M21.5 14q3 7 0 13" stroke="#1c1a16" stroke-width="1.2" fill="none" opacity=".55"/></svg>' },
+  { id: "sauce", court: "Tomate", nom: "La sauce tomate", avant: "la sauce tomate", couleur: "#c8341f", bulle: "Rouge comme tes joues quand je te fais un compliment.",
+    icone: '<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="19" r="11" fill="#d8352a" stroke="#1c1a16" stroke-width="1.8"/><path d="M17 9l-4-3M17 9l4-3M17 9V5M17 9l-6 1M17 9l6 1" stroke="#3f7d3a" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="12.5" cy="15" rx="2.5" ry="1.6" fill="#fff" opacity=".6"/></svg>' },
+  { id: "harissa", court: "Harissa", nom: "Une cuillère de harissa", avant: "la harissa", couleur: "#a51f17", bulle: "Juste ce qu’il faut. Un peu piquante, comme toi.",
+    icone: '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M9 9q4 0 7 4q5 7 12 14q-9 3-15-3t-4-15z" fill="#c21b12" stroke="#1c1a16" stroke-width="1.8"/><path d="M9 9q-1-4 3-5" stroke="#3f7d3a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>' },
+  { id: "pates", court: "Makarouna", nom: "Les makarouna", avant: "les makarouna", couleur: null, bulle: "Les makarouna plongent dans la sauce.",
+    icone: '<svg viewBox="0 0 34 34" aria-hidden="true" fill="#f3d27c" stroke="#1c1a16" stroke-width="1.6"><rect x="4" y="7" width="16" height="6" rx="2" transform="rotate(-20 12 10)"/><rect x="13" y="15" width="16" height="6" rx="2" transform="rotate(15 21 18)"/><rect x="6" y="23" width="14" height="6" rx="2" transform="rotate(-8 13 26)"/></svg>' },
+  { id: "regards", court: "Regards", nom: "Une pincée de regards >>>>", avant: "les regards >>>>", couleur: null, bulle: "Une pincée de regards >>>>. Le secret du chef.",
+    icone: '<svg viewBox="0 0 34 34" aria-hidden="true"><g stroke="#1c1a16" stroke-width="1.8"><path d="M2 17q7-8 14 0q-7 8-14 0z" fill="#fff"/><path d="M18 17q7-8 14 0q-7 8-14 0z" fill="#fff"/></g><circle cx="9" cy="17" r="2.8" fill="#1c1a16"/><circle cx="25" cy="17" r="2.8" fill="#1c1a16"/></svg>' },
+  { id: "appel", court: "Appel du soir", nom: "Un appel du soir", avant: "l’appel du soir", couleur: null, bulle: "Un appel du soir : ça mijote pendant des heures.",
+    icone: '<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="9" y="3" width="14" height="28" rx="3" fill="#2e3c5e" stroke="#1c1a16" stroke-width="1.8"/><rect x="11.5" y="7" width="9" height="16" fill="#cfe0f5"/><path d="M26 10q3 3 0 6M28.5 8q5 5 0 10" stroke="#1c1a16" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="16" cy="27" r="1.4" fill="#cfe0f5"/></svg>' },
+  { id: "octobre", court: "1er octobre", nom: "Un 1er octobre", avant: "le 1er octobre", couleur: null, bulle: "Un 1er octobre. Là, c’est parfait.",
+    icone: '<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="6" width="26" height="24" rx="2" fill="#fff" stroke="#1c1a16" stroke-width="1.8"/><rect x="4" y="6" width="26" height="7" fill="#b3121f" stroke="#1c1a16" stroke-width="1.8"/><text x="17" y="27" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#1c1a16">1/10</text></svg>' },
+];
+const ORDRE_PLATEAU = ["regards", "sauce", "huile", "octobre", "pates", "ail", "appel", "harissa"];
+const cuisine = $("#cuisine"), recette = $("#recette"), ingrEl = $("#ingredients"), bulleMk = $("#mk-bulle"), zoneMarmite = $("#marmite-zone"), marmite = $("#marmite");
+let mkEtape = 0, mkRemue = 0, mkAngle = 0, mkFini = false, mkTenue = null, mkGlisse = null;
+for (const m of MK) { const li = document.createElement("li"); li.textContent = m.court; recette.append(li); }
+{ const li = document.createElement("li"); li.textContent = "Remuer"; recette.append(li); }
+for (const id of ORDRE_PLATEAU) {
+  const m = MK.find(x => x.id === id), b = document.createElement("button");
+  b.type = "button"; b.className = "ingr"; b.dataset.id = id; b.innerHTML = m.icone + "<span></span>";
+  b.querySelector("span").textContent = fr(m.nom); ingrEl.append(b);
+}
+// Le cœur que dessine la vapeur, calculé point par point
+(function coeurVapeur() {
+  let d = "";
+  for (let k = 0; k <= 60; k++) {
+    const t = k / 60 * Math.PI * 2, s = Math.sin(t);
+    const x = 120 + 16 * s * s * s * 3.3, y = -2 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 3.3;
+    d += (k ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
   }
+  $("#mk-coeur").setAttribute("d", d + "Z");
 })();
-const cellules = [];
-for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-  const c = document.createElement("span"); c.className = "lettre"; c.textContent = grille[y][x]; c.setAttribute("aria-hidden", "true");
-  casesEl.append(c); cellules.push(c);
-}
-for (const m of MOTS) { const li = document.createElement("li"); li.textContent = m; li.dataset.mot = m; listeEl.append(li); }
-const trouves = [];
-let depart = null, bouge = false, ancre = null, selection = [], enCours = null;
-function caseDe(e) {
-  const r = grilleEl.getBoundingClientRect();
-  const x = Math.floor((e.clientX - r.left) / r.width * N), y = Math.floor((e.clientY - r.top) / r.height * N);
-  return x < 0 || y < 0 || x >= N || y >= N ? null : { x, y };
-}
-// La ligne droite (8 directions) entre deux cases
-function ligne(a, b) {
-  const dx = b.x - a.x, dy = b.y - a.y;
-  if (!dx && !dy) return [a];
-  const k = Math.round(Math.atan2(dy, dx) / (Math.PI / 4));
-  const ux = Math.round(Math.cos(k * Math.PI / 4)), uy = Math.round(Math.sin(k * Math.PI / 4));
-  const res = [];
-  for (let i = 0; i <= Math.max(Math.abs(dx), Math.abs(dy)); i++) {
-    const x = a.x + ux * i, y = a.y + uy * i;
-    if (x < 0 || y < 0 || x >= N || y >= N) break;
-    res.push({ x, y });
+function dire(t) { bulleMk.textContent = fr(t); }
+function majRecette() { [...recette.children].forEach((li, i) => { li.classList.toggle("fait", i < mkEtape); li.classList.toggle("actuel", i === mkEtape); }); }
+function centreMarmite() { const r = marmite.getBoundingClientRect(), k = r.width / 240; return { x: r.left + 120 * k, y: r.top + 130 * k }; }
+function particules(couleur, n) {
+  const g = $("#mk-bulles");
+  for (let i = 0; i < n; i++) {
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path"), x = 70 + Math.random() * 100, y = 80 + (Math.random() - .5) * 10;
+    p.setAttribute("d", couleur ? "M" + x + " " + y + "m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" : "M" + x + " " + (y + 4) + "c-3-2-6-4-6-7c0-2 2-3 3-3c1.5 0 2.5 1 3 2c.5-1 1.5-2 3-2c1 0 3 1 3 3c0 3-3 5-6 7z");
+    p.setAttribute("fill", couleur || "#c8202e"); p.setAttribute("class", "bulle-mk"); p.style.animationDelay = (Math.random() * .3).toFixed(2) + "s";
+    g.append(p); setTimeout(() => p.remove(), 1800);
   }
-  return res;
 }
-function placer(el, a, b) {
-  const c = grilleEl.clientWidth / N, h = c * .78;
-  const x1 = (a.x + .5) * c, y1 = (a.y + .5) * c, x2 = (b.x + .5) * c, y2 = (b.y + .5) * c;
-  el.style.left = (x1 - h / 2) + "px"; el.style.top = (y1 - h / 2) + "px";
-  el.style.width = (Math.hypot(x2 - x1, y2 - y1) + h) + "px"; el.style.height = h + "px";
-  el.style.transformOrigin = (h / 2) + "px " + (h / 2) + "px";
-  el.style.transform = "rotate(" + Math.atan2(y2 - y1, x2 - x1) + "rad)";
+function voler(b, depuis, fin) {
+  if (CALME) return fin();
+  const f = document.createElement("div"); f.className = "fantome"; f.innerHTML = b.querySelector("svg").outerHTML; document.body.append(f);
+  const r = b.getBoundingClientRect(), a = depuis || { x: r.left + 24, y: r.top + r.height / 2 }, c = centreMarmite();
+  const anim = f.animate([
+    { transform: "translate(" + a.x + "px," + a.y + "px) scale(1)" },
+    { transform: "translate(" + (a.x + c.x) / 2 + "px," + (Math.min(a.y, c.y) - 60) + "px) scale(1.2) rotate(-25deg)", offset: .55 },
+    { transform: "translate(" + c.x + "px," + c.y + "px) scale(.45) rotate(15deg)", opacity: .3 },
+  ], { duration: 620, easing: "ease-in" });
+  anim.onfinish = () => { f.remove(); fin(); };
 }
-function montrerSelection() {
-  if (!selection.length) { if (enCours) enCours.hidden = true; return; }
-  if (!enCours) { enCours = document.createElement("span"); enCours.className = "surligne en-cours"; surlignesEl.append(enCours); }
-  enCours.hidden = false; placer(enCours, selection[0], selection[selection.length - 1]);
-}
-function marquerAncre() { cellules.forEach(c => c.classList.remove("ancre")); if (ancre) cellules[ancre.y * N + ancre.x].classList.add("ancre"); }
-function verifier() {
-  if (selection.length < 2) return;
-  const mot = selection.map(p => grille[p.y][p.x]).join(""), envers = [...mot].reverse().join("");
-  const m = MOTS.find(w => (w === mot || w === envers) && !trouves.some(t => t.mot === w));
-  if (!m) { retourEl.textContent = "Pas celui-là. Cherche encore."; return; }
-  const el = document.createElement("span"); el.className = "surligne";
-  el.style.background = TEINTES[trouves.length % TEINTES.length];
-  surlignesEl.append(el);
-  const t = { mot: m, a: selection[0], b: selection[selection.length - 1], el };
-  trouves.push(t); placer(el, t.a, t.b);
-  listeEl.querySelector('[data-mot="' + m + '"]').classList.add("trouve");
-  const reste = MOTS.length - trouves.length;
-  retourEl.textContent = fr(reste ? "Trouvé : " + m.charAt(0) + m.slice(1).toLowerCase() + ". Encore " + reste + "." : "Tout est trouvé !");
-  if (!reste) { const f = $("#jeu-fin"); f.hidden = false; setTimeout(() => f.scrollIntoView({ behavior: "smooth", block: "center" }), 300); }
-}
-grilleEl.addEventListener("pointerdown", e => {
-  const c = caseDe(e); if (!c) return;
-  e.preventDefault();
-  try { grilleEl.setPointerCapture(e.pointerId); } catch (x) {}
-  depart = c; bouge = false; selection = [c]; montrerSelection();
-});
-grilleEl.addEventListener("pointermove", e => {
-  if (!depart) return;
-  const c = caseDe(e); if (!c) return;
-  const fin = selection[selection.length - 1];
-  if (c.x === depart.x && c.y === depart.y && !bouge) return;
-  bouge = true;
-  if (fin && c.x === fin.x && c.y === fin.y && selection.length > 1) return;
-  selection = ligne(depart, c); montrerSelection();
-});
-function lacher(e) {
-  if (!depart) return;
-  if (e.type === "pointerup") {
-    if (!bouge) {
-      // le jeu au toucher : la première lettre, puis la dernière
-      if (ancre && (ancre.x !== depart.x || ancre.y !== depart.y)) { selection = ligne(ancre, depart); verifier(); ancre = null; }
-      else ancre = ancre ? null : depart;
-    } else { verifier(); ancre = null; }
+function ajouter(id, depuis) {
+  if (mkFini || mkEtape >= MK.length) return;
+  const m = MK[mkEtape], b = ingrEl.querySelector('[data-id="' + id + '"]');
+  if (id !== m.id) {
+    rejouerAnim(b, "secoue"); dire("Pas encore ! D’abord, " + m.avant + ".");
+    ingrEl.querySelector('[data-id="' + m.id + '"]').classList.add("prochain");
+    return;
   }
-  depart = null; selection = []; montrerSelection(); marquerAncre();
+  b.classList.add("utilise"); b.classList.remove("prochain");
+  mkEtape++; majRecette();
+  voler(b, depuis, () => effet(m));
 }
-grilleEl.addEventListener("pointerup", lacher);
-grilleEl.addEventListener("pointercancel", lacher);
-grilleEl.addEventListener("touchstart", e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
-addEventListener("resize", () => trouves.forEach(t => placer(t.el, t.a, t.b)));
+function effet(m) {
+  cuisine.classList.add("chaud");
+  if (m.couleur) $("#mk-sauce").style.fill = m.couleur;
+  if (m.id === "pates") $("#mk-pates").setAttribute("opacity", "1");
+  particules(["regards", "appel", "octobre"].includes(m.id) ? null : (m.couleur || "#f3d27c"), 7);
+  dire(m.bulle);
+  if (mkEtape >= MK.length) setTimeout(debutRemuer, 1700);
+}
+function placerCuillere(a) {
+  const bx = 120 + 52 * Math.cos(a), by = 82 + 8 * Math.sin(a);
+  for (const id of ["#mk-manche", "#mk-manche2"]) { const l = $(id); l.setAttribute("x1", bx); l.setAttribute("y1", by); l.setAttribute("x2", bx + 30); l.setAttribute("y2", by - 80); }
+  const bol = $("#mk-bol"); bol.setAttribute("cx", bx); bol.setAttribute("cy", by);
+}
+function debutRemuer() {
+  if (mkFini) return;
+  zoneMarmite.classList.add("remue"); $("#mk-cuillere").setAttribute("opacity", "1"); placerCuillere(mkAngle);
+  dire("Maintenant, remue : tourne ton doigt dans la marmite.");
+}
+function remuer(d) {
+  if (mkFini || mkEtape < MK.length || !zoneMarmite.classList.contains("remue")) return;
+  const avant = Math.floor(mkRemue / Math.PI);
+  mkAngle += d; mkRemue += Math.abs(d); placerCuillere(mkAngle);
+  if (Math.floor(mkRemue / Math.PI) > avant) { particules("#e2553e", 4); if (mkRemue < 4 * Math.PI) dire(mkRemue > 2 * Math.PI ? "Encore un tour…" : "C’est ça, continue."); }
+  if (mkRemue >= 4 * Math.PI) servir();
+}
+function servir() {
+  mkFini = true; mkEtape = MK.length + 1; majRecette();
+  zoneMarmite.classList.remove("remue"); $("#mk-cuillere").setAttribute("opacity", "0");
+  const c = $("#mk-coeur"), L = c.getTotalLength();
+  c.style.transition = "none"; c.style.strokeDasharray = L; c.style.strokeDashoffset = L; c.getBoundingClientRect();
+  c.style.transition = ""; cuisine.classList.add("servi"); c.style.strokeDashoffset = 0;
+  dire("C’est prêt ! La vapeur dessine quelque chose…");
+  setTimeout(() => { const f = $("#mk-fin"); f.hidden = false; rejouerAnim(f, "apparait"); }, CALME ? 300 : 2600);
+}
+function mkRecommencer() {
+  mkEtape = 0; mkRemue = 0; mkAngle = 0; mkFini = false;
+  cuisine.classList.remove("chaud", "servi"); zoneMarmite.classList.remove("remue");
+  $("#mk-sauce").style.fill = ""; $("#mk-pates").setAttribute("opacity", "0"); $("#mk-cuillere").setAttribute("opacity", "0");
+  const c = $("#mk-coeur"); c.style.transition = "none"; c.style.strokeDashoffset = c.style.strokeDasharray || 0;
+  ingrEl.querySelectorAll(".ingr").forEach(b => b.classList.remove("utilise", "prochain"));
+  $("#mk-fin").hidden = true; majRecette(); dire("Commence par l’huile d’olive.");
+}
+// Glisser un ingrédient, ou le toucher
+ingrEl.addEventListener("pointerdown", e => {
+  const b = e.target.closest(".ingr"); if (!b || mkFini) return;
+  mkGlisse = { b, id: b.dataset.id, x: e.clientX, y: e.clientY, pid: e.pointerId, f: null };
+  try { b.setPointerCapture(e.pointerId); } catch (x) {}
+});
+ingrEl.addEventListener("pointermove", e => {
+  const g = mkGlisse; if (!g || e.pointerId !== g.pid) return;
+  if (!g.f && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 8) { g.f = document.createElement("div"); g.f.className = "fantome"; g.f.innerHTML = g.b.querySelector("svg").outerHTML; document.body.append(g.f); }
+  if (g.f) g.f.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px) scale(1.25)";
+});
+function finGlisse(e) {
+  const g = mkGlisse; if (!g || e.pointerId !== g.pid) return;
+  mkGlisse = null;
+  if (!g.f) { if (e.type === "pointerup") ajouter(g.id); return; }
+  g.f.remove();
+  const r = zoneMarmite.getBoundingClientRect();
+  if (e.type === "pointerup" && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) ajouter(g.id, { x: e.clientX, y: e.clientY });
+  else if (e.type === "pointerup") dire("Lâche-le au-dessus de la marmite.");
+}
+ingrEl.addEventListener("pointerup", finGlisse);
+ingrEl.addEventListener("pointercancel", finGlisse);
+// Remuer : tourner le doigt dans la marmite (ou la toucher, un quart de tour à chaque fois)
+function angleMarmite(e) { const c = centreMarmite(); return Math.atan2(e.clientY - c.y, e.clientX - c.x); }
+zoneMarmite.addEventListener("pointerdown", e => {
+  if (!zoneMarmite.classList.contains("remue")) return;
+  e.preventDefault(); try { zoneMarmite.setPointerCapture(e.pointerId); } catch (x) {}
+  mkTenue = { pid: e.pointerId, a: angleMarmite(e), total: 0 };
+});
+zoneMarmite.addEventListener("pointermove", e => {
+  const t = mkTenue; if (!t || e.pointerId !== t.pid) return;
+  const a = angleMarmite(e); let d = a - t.a; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+  t.a = a; t.total += Math.abs(d); remuer(d);
+});
+function finRemue(e) { const t = mkTenue; if (!t || e.pointerId !== t.pid) return; mkTenue = null; if (e.type === "pointerup" && t.total < .15) remuer(Math.PI / 2); }
+zoneMarmite.addEventListener("pointerup", finRemue);
+zoneMarmite.addEventListener("pointercancel", finRemue);
+zoneMarmite.addEventListener("touchstart", e => { if (zoneMarmite.classList.contains("remue") && e.cancelable) e.preventDefault(); }, { passive: false });
+$("#mk-rejouer").addEventListener("click", mkRecommencer);
+$("#mk-envoyer").addEventListener("click", () => partager(fr("J’utilise mon bon de la Gazette : une makarouna bel salsa préparée par toi. C’est quand ?")));
+majRecette(); dire("Commence par l’huile d’olive.");
+
+/* ----- Jeu 2 : barra zamar ----- */
+const VISAGE = '<svg viewBox="0 0 100 100" aria-hidden="true">'
+  + '<circle cx="15" cy="58" r="7" fill="#f0d9bd" stroke="#1c1a16" stroke-width="2.5"/><circle cx="85" cy="58" r="7" fill="#f0d9bd" stroke="#1c1a16" stroke-width="2.5"/>'
+  + '<circle cx="50" cy="56" r="35" fill="#f0d9bd" stroke="#1c1a16" stroke-width="3"/>'
+  + '<path d="M16 50C14 24 32 14 51 14C71 15 88 27 84 50C78 38 64 31 50 31C37 31 24 38 16 50Z" fill="#1c1a16"/>'
+  + '<circle cx="31" cy="66" r="5" fill="#e8858a" opacity=".45"/><circle cx="69" cy="66" r="5" fill="#e8858a" opacity=".45"/>'
+  + '<g class="x x-bisou" stroke="#1c1a16" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M32 52q5 4 10 0M58 52q5 4 10 0"/><circle cx="50" cy="73" r="5" fill="#c8202e"/><path d="M80 31c2-3 6-2 6 1c0 3-6 7-6 7s-6-4-6-7c0-3 4-4 6-1z" fill="#c8202e" stroke-width="1.5"/></g>'
+  + '<g class="x x-clin" stroke="#1c1a16" stroke-width="2.6" fill="none" stroke-linecap="round"><circle cx="38" cy="52" r="3.2" fill="#1c1a16"/><path d="M57 53q5-4 10 0"/><path d="M37 68q13 11 26 0"/></g>'
+  + '<g class="x x-chien" stroke="#1c1a16" stroke-width="2.2"><circle cx="38" cy="54" r="7.5" fill="#fff"/><circle cx="62" cy="54" r="7.5" fill="#fff"/><circle cx="39" cy="56" r="4.2" fill="#1c1a16"/><circle cx="61" cy="56" r="4.2" fill="#1c1a16"/><circle cx="37.5" cy="54" r="1.4" fill="#fff" stroke="none"/><circle cx="59.5" cy="54" r="1.4" fill="#fff" stroke="none"/><path d="M29 42l12-4M71 42l-12-4M45 74q5-3 10 0" fill="none" stroke-linecap="round"/></g>'
+  + '<g class="x x-langue" stroke="#1c1a16" stroke-width="2.6" stroke-linecap="round"><circle cx="38" cy="52" r="3.2" fill="#1c1a16"/><circle cx="62" cy="52" r="3.2" fill="#1c1a16"/><path d="M36 66q14 14 28 0z" fill="#5a1a1a"/><ellipse cx="55" cy="74" rx="6" ry="5" fill="#e86a7a"/></g>'
+  + '<g class="x x-aie" stroke="#1c1a16" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M31 48l9 4l-9 4M69 48l-9 4l9 4"/><circle cx="50" cy="72" r="4.5" fill="#5a1a1a"/></g>'
+  + "</svg>";
+const EXPRESSIONS = ["bisou", "clin", "chien", "langue"];
+const trousEl = $("#trous"), terrainBarra = $("#terrain-barra"), trous = [];
+for (let i = 0; i < 9; i++) {
+  const t = document.createElement("div"); t.className = "trou";
+  t.innerHTML = '<div class="fosse"></div><div class="cache"><button class="tete" type="button" tabindex="-1" aria-label="Chasser Nour" data-e="clin">' + VISAGE + "</button></div>";
+  trousEl.append(t);
+  const o = { el: t, tete: t.querySelector(".tete"), sorti: false, jusqu: 0, tape: false };
+  o.tete.addEventListener("pointerdown", e => { e.preventDefault(); taper(o); });
+  trous.push(o);
+}
+function sortir(o, duree) { o.sorti = true; o.tape = false; o.jusqu = br.t + duree; o.tete.dataset.e = EXPRESSIONS[Math.floor(Math.random() * EXPRESSIONS.length)]; o.el.classList.add("sort"); }
+function cacher(o) { o.sorti = false; o.el.classList.remove("sort"); }
+function majBr() { $("#br-score").textContent = br.score + " BARRA ZAMAR"; $("#br-temps").textContent = "0:" + String(Math.max(0, Math.ceil(30 - br.t))).padStart(2, "0"); }
+function brPartie() {
+  arreterJeux("barra");
+  br = { t: 0, score: 0, prochain: .5, fini: false, final: 0 };
+  trous.forEach(o => cacher(o)); $("#br-debut").hidden = true; $("#br-fin").hidden = true; majBr();
+  boucleJeu(brAvancer);
+}
+function brAvancer(dt) {
+  br.t += dt; const k = Math.min(1, br.t / 30);
+  br.prochain -= dt;
+  if (br.prochain <= 0 && br.t < 29.3) {
+    const libres = trous.filter(o => !o.sorti), dehors = 9 - libres.length, max = k < .35 ? 1 : k < .7 ? 2 : 3;
+    if (libres.length && dehors < max) sortir(libres[Math.floor(Math.random() * libres.length)], 1.15 - .55 * k);
+    br.prochain = .7 - .35 * k + Math.random() * .25;
+  }
+  for (const o of trous) if (o.sorti && br.t >= o.jusqu) cacher(o);
+  majBr();
+  if (br.t >= 30) brFin();
+}
+function taper(o) {
+  if (!br || br.fini || !o.sorti || o.tape) return;
+  o.tape = true; br.score++; o.tete.dataset.e = "aie"; o.jusqu = br.t + .28;
+  const r = o.el.getBoundingClientRect(), z = terrainBarra.getBoundingClientRect(), b = document.createElement("span");
+  b.className = "bulle"; b.textContent = "Barra zamar !";
+  b.style.left = Math.max(64, Math.min(z.width - 64, r.left - z.left + r.width / 2)) + "px"; b.style.top = (r.top - z.top + r.height * .2) + "px";
+  terrainBarra.append(b); setTimeout(() => b.remove(), 850);
+  majBr();
+}
+function brFin() {
+  br.fini = true; stopBoucle(); trous.forEach(o => cacher(o));
+  let n = br.score, texte;
+  if (n === 0) { n = 10; texte = "Tu m’as laissé rester ? Je le savais. Tu me dois 10 bisous quand même."; }
+  else texte = "Tu m’as dit barra zamar " + n + " fois… et je reviens toujours. Tu me dois " + pluriel(n, "bisou") + ", Mimouch.";
+  br.final = n;
+  $("#br-fin-score").textContent = br.score; $("#br-fin-texte").textContent = fr(texte);
+  const f = $("#br-fin"); f.hidden = false; rejouerAnim(f, "apparait");
+}
+$("#br-jouer").addEventListener("click", brPartie);
+$("#br-rejouer").addEventListener("click", brPartie);
+$("#br-envoyer").addEventListener("click", () => partager(fr("Je t’ai dit barra zamar " + br.score + " fois. Je te dois quand même " + pluriel(br.final, "bisou") + ". Viens les chercher.")));
+
+/* ----- Jeu 3 : yezi mel bleda ----- */
+const terrainYezi = $("#terrain-yezi"), sceneYezi = $("#scene-yezi"), alerteYz = $("#yz-alerte");
+const PASSANTS = ["La voisine", "Ta tata", "Le cousin", "Un tonton", "Ta cousine", "Le voisin du dessus"];
+function majVies() { $("#yz-vies").innerHTML = COEUR_SVG.repeat(yz && !yz.fini ? Math.max(0, yz.vies) : 3); }
+function majYz() { $("#yz-score").textContent = pluriel(yz.score, "bisou").toUpperCase(); $("#yz-temps").textContent = "0:" + String(Math.max(0, Math.ceil(40 - yz.t))).padStart(2, "0"); }
+function finScene() { terrainYezi.classList.remove("en-jeu"); sceneYezi.classList.remove("bisou", "ouverte", "alerte"); alerteYz.textContent = ""; }
+function yzPartie() {
+  arreterJeux("yezi");
+  yz = { t: 0, score: 0, frac: 0, vies: 3, etat: "calme", reste: 2.4, bisou: false, bloque: false, fini: false, pause: 0, coeur: 0, final: 0 };
+  finScene(); terrainYezi.classList.add("en-jeu");
+  $("#yz-debut").hidden = true; $("#yz-fin").hidden = true; $("#yz-aide").hidden = false;
+  majVies(); majYz(); boucleJeu(yzAvancer);
+}
+function coeurVolant() {
+  const c = document.createElement("span"); c.className = "coeur-vole"; c.innerHTML = COEUR_SVG;
+  c.style.left = (50 + (Math.random() - .5) * 8) + "%"; c.style.top = "41%"; c.style.setProperty("--dx", ((Math.random() - .5) * 70).toFixed(0) + "px");
+  $("#coeurs-volants").append(c); setTimeout(() => c.remove(), 1150);
+}
+function yzAvancer(dt) {
+  const j = yz;
+  if (j.pause > 0) { j.pause -= dt; if (j.pause <= 0) { if (j.vies <= 0) return yzFin(); sceneYezi.classList.remove("ouverte"); alerteYz.textContent = ""; j.etat = "calme"; j.reste = 2; } return; }
+  j.t += dt; const k = Math.min(1, j.t / 40), bisou = j.bisou && !j.bloque;
+  sceneYezi.classList.toggle("bisou", bisou);
+  if (bisou) {
+    j.frac += dt; while (j.frac >= .35) { j.frac -= .35; j.score++; }
+    j.coeur -= dt; if (j.coeur <= 0) { j.coeur = .28; coeurVolant(); }
+  }
+  j.reste -= dt;
+  if (j.etat === "calme" && j.reste <= 0) {
+    j.etat = "alerte"; j.reste = Math.max(.5, .95 - .4 * k); sceneYezi.classList.add("alerte"); alerteYz.textContent = fr("Chut… quelqu’un arrive !");
+  } else if (j.etat === "alerte" && j.reste <= 0) {
+    j.etat = "regarde"; j.reste = 1.3 + Math.random() * 1.2; sceneYezi.classList.remove("alerte"); sceneYezi.classList.add("ouverte");
+    alerteYz.textContent = fr(PASSANTS[Math.floor(Math.random() * PASSANTS.length)] + " regarde !");
+  } else if (j.etat === "regarde") {
+    if (bisou) return pris();
+    if (j.reste <= 0) { j.etat = "calme"; j.reste = Math.max(1.1, 2.2 + Math.random() * 2.6 - 1.4 * k); sceneYezi.classList.remove("ouverte"); alerteYz.textContent = ""; }
+  }
+  majYz();
+  if (j.t >= 40) yzFin();
+}
+function pris() {
+  const j = yz; j.vies--; j.bloque = true; j.pause = 1.5; sceneYezi.classList.remove("bisou");
+  majVies(); rejouerAnim(terrainYezi, "secoue"); alerteYz.textContent = fr("Grillés !");
+  const z = terrainYezi.getBoundingClientRect(), b = document.createElement("span");
+  b.className = "bulle"; b.textContent = fr("Yezi mel bleda !"); b.style.animationDuration = "1.5s";
+  b.style.left = (z.width * .62) + "px"; b.style.top = (z.height * .4) + "px";
+  terrainYezi.append(b); setTimeout(() => b.remove(), 1550);
+}
+function yzFin() {
+  const j = yz; if (j.fini) return; j.fini = true; stopBoucle(); finScene();
+  let n = j.score, texte;
+  if (n === 0) { n = 10; texte = "Zéro bisou ? Yezi mel bleda, hein… Je t’en offre 10 quand même."; }
+  else texte = "On s’est fait " + pluriel(n, "bisou") + " en cachette. Tu me les dois, Mimouch.";
+  j.final = n;
+  $("#yz-fin-titre").textContent = fr(j.vies <= 0 ? "Grillés !" : "Personne n’a rien vu");
+  $("#yz-fin-score").textContent = j.score; $("#yz-fin-texte").textContent = fr(texte);
+  const f = $("#yz-fin"); f.hidden = false; rejouerAnim(f, "apparait");
+}
+terrainYezi.addEventListener("pointerdown", e => {
+  if (!yz || yz.fini || e.target.closest("button")) return;
+  e.preventDefault(); try { terrainYezi.setPointerCapture(e.pointerId); } catch (x) {}
+  yz.bisou = true; $("#yz-aide").hidden = true;
+});
+function lacherYz() { if (yz) { yz.bisou = false; yz.bloque = false; } }
+terrainYezi.addEventListener("pointerup", lacherYz);
+terrainYezi.addEventListener("pointercancel", lacherYz);
+terrainYezi.addEventListener("contextmenu", e => e.preventDefault());
+terrainYezi.addEventListener("touchstart", e => { if (terrainYezi.classList.contains("en-jeu") && e.cancelable) e.preventDefault(); }, { passive: false });
+$("#yz-jouer").addEventListener("click", yzPartie);
+$("#yz-rejouer").addEventListener("click", yzPartie);
+$("#yz-envoyer").addEventListener("click", () => partager(fr("Je te dois " + pluriel(yz.final, "bisou") + "… en cachette. Yezi mel bleda !")));
+majVies();
+document.addEventListener("visibilitychange", () => { if (document.hidden) { if (yz) lacherYz(); } });
 
 /* ---------- Le bon à découper ---------- */
 const coupon = $("#coupon"), btDecouper = $("#decouper");
 let decoupe = false;
 btDecouper.addEventListener("click", () => {
-  if (decoupe) return partager(fr("J’ai découpé mon bon de la Gazette : un tacos avec toi, valable à vie. On y va quand ?"));
+  if (decoupe) return partager(fr("J’ai découpé mon bon de la Gazette : on fête le 1er octobre ensemble, tous les ans. Valable à vie."));
   btDecouper.disabled = true; coupon.classList.add("coupe");
   setTimeout(() => {
     coupon.classList.add("decoupe"); decoupe = true;
