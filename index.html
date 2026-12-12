@@ -802,7 +802,7 @@ function yzFin() {
   const j = yz; if (j.fini) return; j.fini = true; stopBoucle(); finScene();
   let n = j.score, texte;
   if (n === 0) { n = 10; texte = "Zéro bisou ? Yezi mel bleda, hein… Je t’en offre 10 quand même."; }
-  else texte = "On s’est fait " + pluriel(n, "bisou") + " en cachette. Tu me les dois, Mimouch.";
+  else texte = "On s’est fait " + pluriel(n, "bisou") + " en cachette. Pas mal, non ? C’est quand tu veux qu’on se les fait en vrai.";
   j.final = n;
   $("#yz-fin-titre").textContent = fr(j.vies <= 0 ? "Grillés !" : "Personne n’a rien vu");
   $("#yz-fin-score").textContent = j.score; $("#yz-fin-texte").textContent = fr(texte);
