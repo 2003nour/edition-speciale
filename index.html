@@ -435,7 +435,7 @@ html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite{display:
         <svg class="ciseaux" viewBox="0 0 30 26" aria-hidden="true"><g fill="none" stroke="#1c1a16" stroke-width="2.2"><circle cx="6" cy="6" r="4.5"/><circle cx="6" cy="20" r="4.5"/><path d="M10 8.5 29 18M10 17.5 29 8"/></g></svg>
         <p class="bon">BON POUR</p>
         <p class="objet">Fêter le 1er octobre avec toi</p>
-        <p class="detail">Tous les ans. Valable à vie.</p>
+        <p class="detail">Notre anniversaire de couple. Tous les ans, valable à vie.</p>
       </div>
       <button class="bouton" id="decouper" type="button">Découper le bon</button>
     </section>
@@ -793,7 +793,7 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) { if 
 const coupon = $("#coupon"), btDecouper = $("#decouper");
 let decoupe = false;
 btDecouper.addEventListener("click", () => {
-  if (decoupe) return partager(fr("J’ai découpé mon bon de la Gazette : on fête le 1er octobre ensemble, tous les ans. Valable à vie."));
+  if (decoupe) return partager(fr("J’ai découpé mon bon de la Gazette : on fête notre anniversaire de couple, le 1er octobre, tous les ans. Valable à vie."));
   btDecouper.disabled = true; coupon.classList.add("coupe");
   setTimeout(() => {
     coupon.classList.add("decoupe"); decoupe = true;
