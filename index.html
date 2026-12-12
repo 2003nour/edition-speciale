@@ -508,6 +508,7 @@ img.addEventListener("error", () => figure.classList.add("sans-photo"));
 $("#photo-bouton").addEventListener("click", () => { if (!figure.classList.contains("sans-photo")) figure.classList.toggle("couleur"); });
 
 /* ================= Les jeux du journal ================= */
+const SIGNE = "\n\nSigné Mimouch";
 const CALME = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pluriel = (n, mot) => n + " " + mot + (n > 1 ? "s" : "");
 const COEUR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 14.6 3 8.9C3 6 5.2 4 7.7 4c1.9 0 3.4 1.1 4.3 2.6C12.9 5.1 14.4 4 16.3 4 18.8 4 21 6 21 8.9c0 5.7-9 11.6-9 11.6z" fill="#c8202e" stroke="#1c1a16" stroke-width="1.6"/></svg>';
@@ -681,7 +682,7 @@ zoneMarmite.addEventListener("pointerup", finRemue);
 zoneMarmite.addEventListener("pointercancel", finRemue);
 zoneMarmite.addEventListener("touchstart", e => { if (zoneMarmite.classList.contains("remue") && e.cancelable) e.preventDefault(); }, { passive: false });
 $("#mk-rejouer").addEventListener("click", mkRecommencer);
-$("#mk-envoyer").addEventListener("click", () => partager(fr("Bon pour une makarouna bel salsa, préparée par moi. Tu viens la manger quand ?")));
+$("#mk-envoyer").addEventListener("click", () => partager(fr("Bon pour une makarouna bel salsa, préparée par moi. Tu viens la manger quand ?") + SIGNE));
 majRecette(); dire("Commence par l’huile d’olive.");
 
 /* ----- Jeu 2 : barra zamar ----- */
@@ -748,7 +749,7 @@ function brFin() {
 }
 $("#br-jouer").addEventListener("click", brPartie);
 $("#br-rejouer").addEventListener("click", brPartie);
-$("#br-envoyer").addEventListener("click", () => partager(fr("Je t’ai dit barra zamar " + br.score + " fois. Je te dois quand même " + pluriel(br.final, "bisou") + ". Viens les chercher.")));
+$("#br-envoyer").addEventListener("click", () => partager(fr("Je t’ai dit barra zamar " + br.score + " fois. Je te dois quand même " + pluriel(br.final, "bisou") + ". Viens les chercher.") + SIGNE));
 
 /* ----- Jeu 3 : yezi mel bleda ----- */
 const terrainYezi = $("#terrain-yezi"), sceneYezi = $("#scene-yezi"), alerteYz = $("#yz-alerte");
@@ -820,7 +821,7 @@ terrainYezi.addEventListener("contextmenu", e => e.preventDefault());
 terrainYezi.addEventListener("touchstart", e => { if (terrainYezi.classList.contains("en-jeu") && e.cancelable) e.preventDefault(); }, { passive: false });
 $("#yz-jouer").addEventListener("click", yzPartie);
 $("#yz-rejouer").addEventListener("click", yzPartie);
-$("#yz-envoyer").addEventListener("click", () => partager(fr("Je te dois " + pluriel(yz.final, "bisou") + "… en cachette. Yezi mel bleda !")));
+$("#yz-envoyer").addEventListener("click", () => partager(fr("Je te dois " + pluriel(yz.final, "bisou") + "… en cachette. Yezi mel bleda !") + SIGNE));
 majVies();
 document.addEventListener("visibilitychange", () => { if (document.hidden) { if (yz) lacherYz(); } });
 
@@ -868,7 +869,7 @@ $("#mu-fermer").addEventListener("click", () => {
 const coupon = $("#coupon"), btDecouper = $("#decouper");
 let decoupe = false;
 btDecouper.addEventListener("click", () => {
-  if (decoupe) return partager(fr("J’ai découpé mon bon du Journal de Meriem : on fête notre anniversaire de couple, le 1er octobre, tous les ans. Valable à vie."));
+  if (decoupe) return partager(fr("J’ai découpé mon bon du Journal de Meriem : on fête notre anniversaire de couple, le 1er octobre, tous les ans. Valable à vie.") + SIGNE);
   btDecouper.disabled = true; coupon.classList.add("coupe");
   setTimeout(() => {
     coupon.classList.add("decoupe"); decoupe = true;
