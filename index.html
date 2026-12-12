@@ -157,11 +157,11 @@ button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highligh
 .trou{position:relative}
 .fosse{position:absolute;left:9%;right:9%;bottom:9%;height:24%;border:2px solid var(--encre);border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#3a352f 50%,#1c1a16)}
 .cache{position:absolute;left:0;right:0;top:0;bottom:21%;overflow:hidden}
-.tete{position:absolute;left:14%;bottom:0;width:72%;aspect-ratio:1;padding:0;border:0;background:none;transform:translateY(106%);transition:transform .16s cubic-bezier(.3,1.4,.5,1);cursor:pointer;touch-action:manipulation}
-.trou.sort .tete{transform:translateY(6%)}
-.tete svg{display:block;width:100%;height:100%;overflow:visible}
+.tete-nour{position:absolute;left:14%;bottom:0;width:72%;aspect-ratio:1;padding:0;border:0;background:none;transform:translateY(106%);transition:transform .16s cubic-bezier(.3,1.4,.5,1);cursor:pointer;touch-action:manipulation}
+.trou.sort .tete-nour{transform:translateY(6%)}
+.tete-nour svg{display:block;width:100%;height:100%;overflow:visible}
 .x{display:none}
-.tete[data-e="bisou"] .x-bisou,.tete[data-e="clin"] .x-clin,.tete[data-e="chien"] .x-chien,.tete[data-e="langue"] .x-langue,.tete[data-e="aie"] .x-aie{display:inline}
+.tete-nour[data-e="bisou"] .x-bisou,.tete-nour[data-e="clin"] .x-clin,.tete-nour[data-e="chien"] .x-chien,.tete-nour[data-e="langue"] .x-langue,.tete-nour[data-e="aie"] .x-aie{display:inline}
 .bulle{position:absolute;z-index:5;padding:4px 10px;border:2px solid var(--encre);border-radius:14px;background:#fff;font:700 15px var(--etiq);letter-spacing:.03em;white-space:nowrap;pointer-events:none;animation:bulle .8s ease-out forwards}
 @keyframes bulle{0%{opacity:0;transform:translate(-50%,-70%) scale(.6)}15%{opacity:1;transform:translate(-50%,-100%) scale(1.05)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-135%)}}
 
@@ -276,10 +276,6 @@ html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite{display:
         <p>Un témoin affirme avoir vu un homme sourire tout seul devant son téléphone. Après vérification, le nom de Meriem venait de s’afficher.</p>
       </article>
       <article class="breve">
-        <h3>Regards : la science s’en mêle</h3>
-        <p>Selon une étude menée sur une seule personne, un regard de Meriem suffit pour que Nour oublie ce qu’il allait dire. Conclusion des chercheurs : regards&nbsp;&gt;&gt;&gt;&gt;.</p>
-      </article>
-      <article class="breve">
         <h3>« Barra zamar » : la phrase de l’année</h3>
         <p>Prononcée des dizaines de fois, « barra zamar » s’impose comme la phrase de l’année. Le principal visé est pourtant toujours là, et il compte pas partir.</p>
       </article>
@@ -287,34 +283,11 @@ html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite{display:
         <h3>Makarouna bel salsa : la recette secrète</h3>
         <p>Plat préféré du couple, la makarouna bel salsa reste imbattable. Notre rédaction s’est procuré la recette : elle est dans les jeux, plus bas.</p>
       </article>
-      <article class="breve large">
+      <article class="breve">
         <h3>1er octobre : le plus beau des cadeaux</h3>
         <p>Le 1er octobre, Nour fêtait son anniversaire. Ce jour-là, il a reçu le plus beau cadeau de sa vie : Meriem. Depuis, aucun autre cadeau ne lui arrive à la cheville.</p>
       </article>
     </div>
-
-    <div class="encadres">
-      <section class="encadre" aria-labelledby="meteo-titre">
-        <h3 id="meteo-titre">Météo</h3>
-        <svg class="meteo-icone" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="12" fill="none" stroke="#1c1a16" stroke-width="3"/><g stroke="#1c1a16" stroke-width="3" stroke-linecap="round"><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.6 5.6M44.8 44.8l5.6 5.6M13.6 50.4l5.6-5.6M44.8 19.2l5.6-5.6"/></g></svg>
-        <p><b>Aujourd’hui :</b> grand soleil sur Mimouch. Ressenti : chaleur de câlin.</p>
-        <p><b>Demain :</b> 100 % de chances que Nour pense à toi.</p>
-      </section>
-      <section class="encadre" aria-labelledby="horo-titre">
-        <h3 id="horo-titre">Horoscope</h3>
-        <p><b>Tous les signes :</b> quelqu’un pense à toi bien plus que tu l’imagines.</p>
-        <p><b>Conseil :</b> souris, ça lui fait du bien.</p>
-        <p><b>Chiffre de chance :</b> 1, comme la seule.</p>
-      </section>
-    </div>
-
-    <p class="rubrique">Petites annonces</p>
-    <ul class="annonces">
-      <li><b>PERDU :</b> mon cœur. Vu pour la dernière fois chez Meriem. Ne pas rendre.</li>
-      <li><b>À DONNER :</b> bisous en quantité illimitée. Se présenter en personne.</li>
-      <li><b>CHERCHE :</b> quelqu’un pour des appels du soir qui durent des heures. Déjà trouvée. Annonce gardée pour le plaisir.</li>
-      <li><b>CHERCHE :</b> un coin tranquille pour des bisous, loin des regards. Motif : « yezi mel bleda ».</li>
-    </ul>
 
     <p class="rubrique">Les jeux de la Gazette</p>
 
@@ -472,7 +445,6 @@ html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite{display:
   <footer class="pied">
     <p class="dir">Directeur de la publication</p>
     <p class="signature">Nour, l’amour de ta vie</p>
-    <p class="tirage">Tirage : un seul exemplaire. Imprimé avec amour, pour Meriem.</p>
   </footer>
 </div>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
@@ -694,9 +666,9 @@ const EXPRESSIONS = ["bisou", "clin", "chien", "langue"];
 const trousEl = $("#trous"), terrainBarra = $("#terrain-barra"), trous = [];
 for (let i = 0; i < 9; i++) {
   const t = document.createElement("div"); t.className = "trou";
-  t.innerHTML = '<div class="fosse"></div><div class="cache"><button class="tete" type="button" tabindex="-1" aria-label="Chasser Nour" data-e="clin">' + VISAGE + "</button></div>";
+  t.innerHTML = '<div class="fosse"></div><div class="cache"><button class="tete-nour" type="button" tabindex="-1" aria-label="Chasser Nour" data-e="clin">' + VISAGE + "</button></div>";
   trousEl.append(t);
-  const o = { el: t, tete: t.querySelector(".tete"), sorti: false, jusqu: 0, tape: false };
+  const o = { el: t, tete: t.querySelector(".tete-nour"), sorti: false, jusqu: 0, tape: false };
   o.tete.addEventListener("pointerdown", e => { e.preventDefault(); taper(o); });
   trous.push(o);
 }
