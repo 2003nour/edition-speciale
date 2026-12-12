@@ -77,6 +77,30 @@ button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highligh
 .photo-une figcaption{margin-top:6px;padding-bottom:8px;border-bottom:1px solid var(--filet);font:italic 400 14px/1.4 var(--texte);color:var(--encre-douce)}
 .chapo{margin:0 0 4px;font:600 19px/1.45 var(--texte)}
 
+/* ---------- En musique ---------- */
+.mu{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:10px 12px;border:1.5px solid var(--encre);background:var(--papier-clair)}
+.mu-disque{flex:none;width:46px;height:46px}
+.mu.joue .mu-disque{animation:mu-tourne 2.4s linear infinite}
+@keyframes mu-tourne{to{transform:rotate(360deg)}}
+.mu-texte{flex:1;min-width:0}
+.mu-texte p{margin:0}
+.mu-etiq{font:600 11px var(--etiq);letter-spacing:.16em;text-transform:uppercase;color:var(--rouge)}
+.mu-titre{margin-top:1px!important;font:italic 600 16px/1.25 var(--texte);text-wrap:balance}
+.mu-chanson{margin-top:2px!important;font:500 13px var(--etiq);letter-spacing:.06em;color:var(--encre-douce)}
+.mu .bouton{flex:none;padding:9px 13px;font-size:14px}
+.mu-radio{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));z-index:25;width:min(calc(100% - 24px),400px);display:flex;align-items:center;gap:10px;padding:7px;background:var(--papier);border:2px solid var(--encre);box-shadow:0 10px 24px rgba(0,0,0,.35);transform:translateX(-50%)}
+.mu-radio.arrive{animation:mu-monte .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes mu-monte{from{transform:translate(-50%,150%)}}
+.mu-ecran{flex:none;width:136px;aspect-ratio:16/9;overflow:hidden;background:#000;border:1px solid var(--encre)}
+.mu-ecran iframe{display:block;width:100%;height:100%;border:0}
+.mu-infos{flex:1;min-width:0}
+.mu-infos p{margin:0}
+.mu-r-titre{font:700 16px/1.2 var(--titre)}
+.mu-r-sous{font:500 12px var(--etiq);letter-spacing:.08em;text-transform:uppercase;color:var(--encre-douce)}
+.mu-aide{margin-top:3px!important;font:italic 600 14px/1.2 var(--texte);color:var(--rouge)}
+.mu-fermer{flex:none;align-self:flex-start;width:30px;height:30px;padding:0;border:1.5px solid var(--encre);border-radius:50%;background:transparent;color:var(--encre);font-size:17px;line-height:1;cursor:pointer}
+.mu-on .journal{padding-bottom:110px}
+
 /* ---------- Les articles ---------- */
 .rubrique{margin:22px 0 10px;padding-top:6px;border-top:3px solid var(--encre);font:600 13px/1.3 var(--etiq);letter-spacing:.16em;text-transform:uppercase}
 .article h3,.breve h3{margin:0 0 6px;font:700 25px/1.15 var(--titre);text-wrap:balance}
@@ -229,7 +253,7 @@ html.apercu .surtitre{grid-column:1;justify-self:start}
 html.apercu .pied,html.apercu #date{display:none}
 html.apercu .gros-titre{grid-column:1;font-size:62px}
 html.apercu .photo-une{grid-column:2;grid-row:1/4;margin-top:18px}
-html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite{display:none}
+html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite,html.apercu .mu{display:none}
 </style>
 </head>
 <body>
@@ -259,6 +283,11 @@ html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite{display:
       </button>
       <figcaption id="legende">Photo exclusive : les amoureux surpris en public… et Meriem n’a pas dit « yezi mel bleda ». Touche la photo pour la voir en couleur.</figcaption>
     </figure>
+    <div class="mu" id="mu">
+      <svg class="mu-disque" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#1c1a16"/><circle cx="23" cy="23" r="18" fill="none" stroke="#45403a" stroke-width="1"/><circle cx="23" cy="23" r="14" fill="none" stroke="#45403a" stroke-width="1"/><circle cx="23" cy="23" r="8.5" fill="#b3121f"/><path d="M19 18q4-3 8 0" stroke="#f2ede1" stroke-width="1.2" fill="none"/><circle cx="23" cy="23" r="2" fill="#f2ede1"/></svg>
+      <div class="mu-texte"><p class="mu-etiq">En musique</p><p class="mu-titre">Une chanson qui me fait penser à nous</p><p class="mu-chanson">Alleh · DesOrden</p></div>
+      <button class="bouton" id="mu-bouton" type="button">Écoute-la</button>
+    </div>
   </article>
 
   <div class="suite">
@@ -446,6 +475,11 @@ html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite{display:
     <p class="signature">Nour, l’amour de ta vie</p>
   </footer>
 </div>
+<aside class="mu-radio" id="mu-radio" aria-label="Une chanson qui me fait penser à nous" hidden>
+  <div class="mu-ecran" id="mu-ecran"></div>
+  <div class="mu-infos"><p class="mu-r-titre">DesOrden</p><p class="mu-r-sous">Alleh</p><p class="mu-aide" id="mu-aide" hidden>Appuie sur ▶ pour la lancer</p></div>
+  <button class="mu-fermer" id="mu-fermer" type="button" aria-label="Arrêter la chanson">×</button>
+</aside>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
 <script>
@@ -788,6 +822,46 @@ $("#yz-rejouer").addEventListener("click", yzPartie);
 $("#yz-envoyer").addEventListener("click", () => partager(fr("Je te dois " + pluriel(yz.final, "bisou") + "… en cachette. Yezi mel bleda !")));
 majVies();
 document.addEventListener("visibilitychange", () => { if (document.hidden) { if (yz) lacherYz(); } });
+
+/* ---------- En musique : la version officielle, jouée par YouTube ---------- */
+const MU_VIDEO = "iE-eNQTGvpo";
+const muCarte = $("#mu"), muBouton = $("#mu-bouton"), muRadio = $("#mu-radio"), muEcran = $("#mu-ecran"), muAide = $("#mu-aide");
+let muLecteur = null, muEtat = -1, muAppel = 0, muMinute = 0;
+function muPost(o) { try { if (muLecteur && muLecteur.contentWindow) muLecteur.contentWindow.postMessage(JSON.stringify(o), "*"); } catch (e) {} }
+function muMaj() { muBouton.textContent = muLecteur && muEtat === 1 ? "Pause" : muLecteur && muEtat === 2 ? "Remets-la" : "Écoute-la"; muCarte.classList.toggle("joue", !!muLecteur && muEtat === 1); }
+muBouton.addEventListener("click", () => {
+  if (muLecteur) { muPost({ event: "command", func: muEtat === 1 ? "pauseVideo" : "playVideo", args: [] }); return; }
+  muLecteur = document.createElement("iframe");
+  muLecteur.title = "Alleh, DesOrden";
+  muLecteur.allow = "autoplay; encrypted-media; picture-in-picture";
+  muLecteur.referrerPolicy = "strict-origin-when-cross-origin";
+  muLecteur.src = "https://www.youtube-nocookie.com/embed/" + MU_VIDEO + "?autoplay=1&playsinline=1&loop=1&playlist=" + MU_VIDEO + "&rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+  muLecteur.addEventListener("load", () => {
+    let n = 0; clearInterval(muAppel);
+    muAppel = setInterval(() => { if (++n > 25) clearInterval(muAppel); muPost({ event: "listening", id: 1, channel: "widget" }); }, 400);
+  });
+  muEcran.append(muLecteur);
+  muRadio.hidden = false; muRadio.classList.add("arrive"); document.documentElement.classList.add("mu-on");
+  clearTimeout(muMinute); muMinute = setTimeout(() => { if (muEtat !== 1 && muLecteur) muAide.hidden = false; }, 3000);
+  muMaj();
+});
+addEventListener("message", e => {
+  if (!muLecteur || e.source !== muLecteur.contentWindow) return;
+  let d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+  if (!d || typeof d !== "object") return;
+  let st;
+  if (d.event === "onStateChange") st = d.info;
+  else if (d.event === "infoDelivery" && d.info && typeof d.info.playerState === "number") st = d.info.playerState;
+  if (d.event === "initialDelivery" || d.event === "onReady" || typeof st === "number") clearInterval(muAppel);
+  if (typeof st !== "number") return;
+  muEtat = st; if (st === 1) muAide.hidden = true; muMaj();
+});
+$("#mu-fermer").addEventListener("click", () => {
+  if (muLecteur) muLecteur.remove();
+  muLecteur = null; muEtat = -1; clearInterval(muAppel); clearTimeout(muMinute);
+  muRadio.hidden = true; muRadio.classList.remove("arrive"); muAide.hidden = true; document.documentElement.classList.remove("mu-on");
+  muMaj();
+});
 
 /* ---------- Le bon à découper ---------- */
 const coupon = $("#coupon"), btDecouper = $("#decouper");
