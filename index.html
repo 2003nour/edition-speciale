@@ -351,7 +351,7 @@ html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite{display:
             <g stroke="#a9a296" stroke-width="3" fill="none" stroke-linecap="round"><path d="M92 30q-6-9 0-18"/><path d="M112 26q-6-9 0-18"/><path d="M132 30q-6-9 0-18"/></g>
           </svg>
           <h4>Bon appétit, Mimouch.</h4>
-          <div class="bon-mini"><b>BON POUR</b><span>Une makarouna bel salsa, préparée par Nour</span></div>
+          <div class="bon-mini"><b>BON POUR</b><span>Une makarouna bel salsa, préparée par Meriem</span></div>
           <div class="boutons">
             <button class="bouton" id="mk-envoyer" type="button">Envoyer le bon à Nour</button>
             <button class="bouton clair" id="mk-rejouer" type="button">Recommencer</button>
@@ -675,7 +675,7 @@ zoneMarmite.addEventListener("pointerup", finRemue);
 zoneMarmite.addEventListener("pointercancel", finRemue);
 zoneMarmite.addEventListener("touchstart", e => { if (zoneMarmite.classList.contains("remue") && e.cancelable) e.preventDefault(); }, { passive: false });
 $("#mk-rejouer").addEventListener("click", mkRecommencer);
-$("#mk-envoyer").addEventListener("click", () => partager(fr("J’utilise mon bon de la Gazette : une makarouna bel salsa préparée par toi. C’est quand ?")));
+$("#mk-envoyer").addEventListener("click", () => partager(fr("Bon pour une makarouna bel salsa, préparée par moi. Tu viens la manger quand ?")));
 majRecette(); dire("Commence par l’huile d’olive.");
 
 /* ----- Jeu 2 : barra zamar ----- */
