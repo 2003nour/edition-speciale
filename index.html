@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>La Gazette de Meriem</title>
+<title>Le Journal de Meriem</title>
 <meta name="description" content="Édition spéciale. Le seul journal qui ne parle que de toi.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1c1a16">
 <meta property="og:type" content="website">
-<meta property="og:title" content="La Gazette de Meriem">
+<meta property="og:title" content="Le Journal de Meriem">
 <meta property="og:description" content="Édition spéciale. Le seul journal qui ne parle que de toi.">
 <meta property="og:url" content="https://2003nour.github.io/edition-speciale/">
 <meta property="og:image" content="https://2003nour.github.io/edition-speciale/apercu.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="La une d’un journal : La Gazette de Meriem, édition spéciale.">
+<meta property="og:image:alt" content="La une d’un journal : Le Journal de Meriem, édition spéciale.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23f2ede1'/%3E%3Ctext x='12' y='18' font-family='Georgia' font-weight='bold' font-size='17' text-anchor='middle' fill='%231c1a16'%3EG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,6 +98,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highligh
 .mu-r-titre{font:700 16px/1.2 var(--titre)}
 .mu-r-sous{font:500 12px var(--etiq);letter-spacing:.08em;text-transform:uppercase;color:var(--encre-douce)}
 .mu-aide{margin-top:3px!important;font:italic 600 14px/1.2 var(--texte);color:var(--rouge)}
+.mu-lien{font:500 12px var(--etiq);letter-spacing:.04em;color:var(--encre-douce);text-decoration:underline;text-underline-offset:2px}
 .mu-fermer{flex:none;align-self:flex-start;width:30px;height:30px;padding:0;border:1.5px solid var(--encre);border-radius:50%;background:transparent;color:var(--encre);font-size:17px;line-height:1;cursor:pointer}
 .mu-on .journal{padding-bottom:110px}
 
@@ -121,7 +122,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highligh
 .annonces li{padding:10px 12px;margin-bottom:8px;background:var(--papier-clair);border:1px solid var(--filet);font-size:15.5px;line-height:1.45}
 .annonces b{font:600 14px var(--etiq);letter-spacing:.1em}
 
-/* ---------- Les jeux de la Gazette ---------- */
+/* ---------- Les jeux du journal ---------- */
 .jeu{margin:0 0 34px}
 .jeu-num{margin:0;font:600 12px var(--etiq);letter-spacing:.18em;text-transform:uppercase;color:var(--rouge)}
 .jeu-titre{margin:2px 0 6px;font:700 26px/1.15 var(--titre)}
@@ -262,7 +263,7 @@ html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite,html.ape
 
   <header class="tete">
     <div class="tete-haut"><span id="date">Aujourd’hui</span><span>N° 1</span><span>Prix : un bisou</span></div>
-    <h1 class="titre-journal">La Gazette de Meriem</h1>
+    <h1 class="titre-journal">Le Journal de Meriem</h1>
     <p class="devise">Le seul journal qui ne parle que de toi</p>
   </header>
 
@@ -317,7 +318,7 @@ html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite,html.ape
       </article>
     </div>
 
-    <p class="rubrique">Les jeux de la Gazette</p>
+    <p class="rubrique">Les jeux du journal</p>
 
     <section class="jeu" id="jeu-makarouna" aria-labelledby="mk-titre">
       <p class="jeu-num">Jeu n° 1</p>
@@ -477,7 +478,7 @@ html.apercu .photo-une figcaption,html.apercu .chapo,html.apercu .suite,html.ape
 </div>
 <aside class="mu-radio" id="mu-radio" aria-label="Une chanson qui me fait penser à nous" hidden>
   <div class="mu-ecran" id="mu-ecran"></div>
-  <div class="mu-infos"><p class="mu-r-titre">DesOrden</p><p class="mu-r-sous">Alleh</p><p class="mu-aide" id="mu-aide" hidden>Appuie sur ▶ pour la lancer</p></div>
+  <div class="mu-infos"><p class="mu-r-titre">DesOrden</p><p class="mu-r-sous">Alleh</p><p class="mu-aide" id="mu-aide" hidden>Appuie sur ▶ pour la lancer</p><p><a class="mu-lien" href="https://www.youtube.com/watch?v=iE-eNQTGvpo" target="_blank" rel="noopener">Ouvrir sur YouTube</a></p></div>
   <button class="mu-fermer" id="mu-fermer" type="button" aria-label="Arrêter la chanson">×</button>
 </aside>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
@@ -506,7 +507,7 @@ if (img.complete && img.naturalWidth) photoPrete(); else img.addEventListener("l
 img.addEventListener("error", () => figure.classList.add("sans-photo"));
 $("#photo-bouton").addEventListener("click", () => { if (!figure.classList.contains("sans-photo")) figure.classList.toggle("couleur"); });
 
-/* ================= Les jeux de la Gazette ================= */
+/* ================= Les jeux du journal ================= */
 const CALME = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pluriel = (n, mot) => n + " " + mot + (n > 1 ? "s" : "");
 const COEUR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 14.6 3 8.9C3 6 5.2 4 7.7 4c1.9 0 3.4 1.1 4.3 2.6C12.9 5.1 14.4 4 16.3 4 18.8 4 21 6 21 8.9c0 5.7-9 11.6-9 11.6z" fill="#c8202e" stroke="#1c1a16" stroke-width="1.6"/></svg>';
@@ -867,7 +868,7 @@ $("#mu-fermer").addEventListener("click", () => {
 const coupon = $("#coupon"), btDecouper = $("#decouper");
 let decoupe = false;
 btDecouper.addEventListener("click", () => {
-  if (decoupe) return partager(fr("J’ai découpé mon bon de la Gazette : on fête notre anniversaire de couple, le 1er octobre, tous les ans. Valable à vie."));
+  if (decoupe) return partager(fr("J’ai découpé mon bon du Journal de Meriem : on fête notre anniversaire de couple, le 1er octobre, tous les ans. Valable à vie."));
   btDecouper.disabled = true; coupon.classList.add("coupe");
   setTimeout(() => {
     coupon.classList.add("decoupe"); decoupe = true;
